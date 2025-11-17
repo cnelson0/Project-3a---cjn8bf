@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="POST">
+    <label>Symbol:</label>
+    <select name="symbol">
+        {% for s in symbols %}
+            <option value="{{s}}">Stock Symbol</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Time Series:</label>
+    <select name="time_series">
+        <option value="DAILY">Daily</option>
+        <option value="WEEKLY">Weekly</option>
+        <option value="MONTHLY">Monthly</option>
+    </select><br><br>
+
+    <label>Chart Type:</label>
+    <select name="chart_type">
+        <option value="line">Line</option>
+        <option value="bar">Bar</option>
+    </select><br><br>
+
+    <label>Start Date:</label>
+    <input type="date" name="start_date"><br><br>
+
+    <label>End Date:</label>
+    <input type="date" name="end_date"><br><br>
+
+    <button type="submit">GenerateChart</button>
+</form>
+
+{% if chart %}
+    {{ chart|safe}}
+{% endif %}
+
+</body>
+</html>
